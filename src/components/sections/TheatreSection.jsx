@@ -20,22 +20,25 @@ const productions = [
   {
     id: 4,
     title: 'Arts Camp 2026 - Glam Night',
+    subtitle: "The closing night of ACF Arts Camp",
     roles: ['Lighting Designer', 'Sound System Designer'],
   },
   {
     id: 3,
     title: 'SMU Symphonia Grandioso VI',
+    subtitle: "One of Symphonia's annual concerts, staged at the School of the Arts (SOTA)",
     roles: ['Lighting Designer'],
   },
   {
     id: 2,
     title: 'SMU Ardiente Un Paso 2025',
+    subtitle: "Ardiente's annual showcase",
     roles: ['Lighting Designer'],
   },
   {
     id: 1,
     title: 'Arts Camp 2025 - Glam Night',
-    subtitle: 'Finale night of ACF Arts Camp',
+    subtitle: "The closing night of ACF Arts Camp",
     roles: ['Lighting Designer', 'Sound System Designer'],
   },
 ]
