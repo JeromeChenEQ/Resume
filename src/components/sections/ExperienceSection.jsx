@@ -1,7 +1,28 @@
 const experiences = [
   {
     id: 1,
-    title: 'Teaching Assistant',
+    title: 'AI Intern',
+    company: 'Allinton Engineering & Trading Pte Ltd',
+    date: 'Dec 2026 – Present',
+    highlights: [
+      'Develop AI applications and automation solutions across multiple departments using large language models (LLMs), retrieval-augmented generation (RAG), and computer vision models.',
+      'Automate business processes with the IT team, including product sourcing, quotation generation, sales order processing, and document management.',
+      'Support software implementation and system integration between the enterprise resource planning (ERP) system and internal business systems.',
+    ],
+  },
+  {
+    id: 2,
+    title: 'Teaching Assistant (Programming Fundamentals II)',
+    company: 'School of Computing and Information Systems',
+    date: 'Aug 2026 – Dec 2026',
+    highlights: [
+      'Assisted the teaching team in teaching over 50 second-year students Java programming.',
+      'Provided feedback emphasising code optimisation, logic structuring, and readability, overall improving students\' code quality and debugging efficiency.',
+    ],
+  },
+  {
+    id: 3,
+    title: 'Teaching Assistant (Computational Thinking and Programming)',
     company: 'School of Computing and Information Systems',
     date: 'Aug 2025 – Dec 2025',
     highlights: [
@@ -11,7 +32,7 @@ const experiences = [
     ],
   },
   {
-    id: 2,
+    id: 4,
     title: 'Deputy Director',
     company: 'SMU Broadcast & Entertainment, Campus Events & Backstage',
     date: 'Jan 2025 – Dec 2025',
@@ -28,18 +49,18 @@ const experiences = [
 const ExperienceSection = () => (
   <>
     {experiences.map(({ id, title, company, date, highlights }) => (
-      <div key={id} className="experience-item">
-        <div className="exp-header">
+      <article key={id} className="entry">
+        <div className="entry-head">
           <h3>{title}</h3>
-          <span className="company">{company}</span>
           <span className="date">{date}</span>
         </div>
+        <p className="entry-sub">{company}</p>
         <ul className="highlights">
           {highlights.map((point, idx) => (
             <li key={idx}>{point}</li>
           ))}
         </ul>
-      </div>
+      </article>
     ))}
   </>
 )

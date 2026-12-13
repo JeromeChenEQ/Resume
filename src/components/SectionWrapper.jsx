@@ -1,15 +1,29 @@
-const SectionWrapper = ({ title, sectionKey, expanded, onToggle, children }) => (
-  <section className="resume-section">
-    <div className="section-header" onClick={() => onToggle(sectionKey)}>
-      <h2>{title}</h2>
-      <span className={`toggle-arrow ${expanded ? 'open' : ''}`}>▼</span>
-    </div>
-    {expanded && (
-      <div className="section-content fade-in">
-        {children}
-      </div>
-    )}
-  </section>
-)
+const SectionWrapper = ({ title, sectionKey, expanded, onToggle, children }) => {
+  const contentId = `section-${sectionKey}`
+
+  return (
+    <section className="resume-section">
+      <h2 className="section-title">
+        <button
+          type="button"
+          className="section-toggle"
+          aria-expanded={expanded}
+          aria-controls={contentId}
+          onClick={() => onToggle(sectionKey)}
+        >
+          <span>{title}</span>
+          <svg className={`chevron${expanded ? ' open' : ''}`} viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </h2>
+      {expanded && (
+        <div id={contentId} className="section-content">
+          {children}
+        </div>
+      )}
+    </section>
+  )
+}
 
 export default SectionWrapper

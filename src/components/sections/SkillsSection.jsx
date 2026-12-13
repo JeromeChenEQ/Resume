@@ -1,9 +1,21 @@
-import SkillCategory from '../SkillCategory'
+import InlineList from '../InlineList'
 
 const skillGroups = [
   {
-    title: 'Technical Skills',
-    skills: ['Python', 'Java', 'JavaScript', 'CSS', 'HTML', 'PHP', 'SQL', 'Vue', 'React'],
+    title: 'Programming',
+    skills: ['Python', 'Java', 'JavaScript', 'PHP', 'SQL', 'HTML', 'CSS', 'Vue', 'React'],
+  },
+  {
+    title: 'AI/ML',
+    skills: ['PyTorch', 'Deep Learning', 'Computer Vision', 'LLMs', 'RAG'],
+  },
+  {
+    title: 'Cloud & Infrastructure',
+    skills: ['Azure', 'AWS', 'NGINX', 'PostgreSQL', 'Linux', 'Git'],
+  },
+  {
+    title: 'Security',
+    skills: ['Cryptography (AES, RSA)', 'Wireshark'],
   },
   {
     title: 'Soft Skills',
@@ -11,16 +23,19 @@ const skillGroups = [
   },
   {
     title: 'Languages',
-    skills: ['English (Fluent)', 'Mandarin Chinese (Fluent)', 'Japanese (Pre-advanced)'],
+    skills: ['English (Fluent)', 'Mandarin Chinese (Fluent)', 'Japanese (Advanced)'],
   },
 ]
 
 const SkillsSection = () => (
-  <div className="skills-grid">
+  <dl className="skill-groups">
     {skillGroups.map(({ title, skills }) => (
-      <SkillCategory key={title} title={title} skills={skills} />
+      <div key={title} className="skill-row">
+        <dt>{title}</dt>
+        <dd><InlineList items={skills} /></dd>
+      </div>
     ))}
-  </div>
+  </dl>
 )
 
 export default SkillsSection

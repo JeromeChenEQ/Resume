@@ -25,8 +25,8 @@ const contacts = [
     ),
   },
   {
-    label: 'Jerome.chen.2024@smu.edu.sg',
-    href: 'mailto:Jerome.chen.2024@smu.edu.sg',
+    label: 'jerome.chen.2024@smu.edu.sg',
+    href: 'mailto:jerome.chen.2024@smu.edu.sg',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <rect x="2" y="4" width="20" height="16" rx="2"/>
@@ -37,11 +37,11 @@ const contacts = [
 ]
 
 const IntroColumn = () => (
-  <div className="resume-column intro-column">
+  <aside className="intro">
     <h2 className="intro-heading">Hi, I'm Jerome.</h2>
 
     <p className="intro-text">
-      I'm an incoming Year 3 Information Systems student at SMU's School of Computing and Information Systems,
+      I'm a Year 3 Information Systems student at SMU's School of Computing and Information Systems,
       majoring in Product Development with a second major in Cybersecurity.
     </p>
     <p className="intro-text">
@@ -62,13 +62,18 @@ const IntroColumn = () => (
 
     <div className="intro-contacts">
       {contacts.map(({ label, href, icon }) => (
-        <a key={label} href={href} className="contact-btn" target="_blank" rel="noopener noreferrer">
+        <a
+          key={label}
+          href={href}
+          className="contact-btn"
+          {...(href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
           <span className="contact-btn-icon">{icon}</span>
           <span className="contact-btn-label">{label}</span>
         </a>
       ))}
     </div>
-  </div>
+  </aside>
 )
 
 export default IntroColumn

@@ -3,9 +3,10 @@ const education = [
     id: 1,
     institution: 'Singapore Management University (SMU)',
     qualification: 'Bachelor of Science (Information Systems)',
-    date: '2024 – 2028',
+    date: 'Aug 2024 – May 2028 (expected)',
     details: [
-      'GPA: 3.64 / 4.0 (current)',
+      'GPA: 3.64 / 4.0',
+      "Dean's List: AY2025-26",
       'Major: Product Development · Second Major: Cybersecurity',
     ],
   },
@@ -27,39 +28,24 @@ const education = [
   },
 ]
 
-// Add Coursera / other certifications here when ready:
-// { name: 'Course Name', issuer: 'Coursera', date: 'Month Year' }
-const certifications = [
-  {name: "Play It Safe: Manage Security Risks", issuer: "Google", date: 'Jan 2026'},
-  {name: "Foundations of Cybersecurity", issuer: "Google", date: 'Jan 2026'}
-]
-
 const EducationSection = () => (
   <>
     {education.map(({ id, institution, qualification, date, details }) => (
-      <div key={id} className="education-item">
-        <div className="education-header">
+      <article key={id} className="entry">
+        <div className="entry-head">
           <h3>{institution}</h3>
           <span className="date">{date}</span>
         </div>
-        <p className="degree">{qualification}</p>
-        {details.map((line, idx) => (
-          <p key={idx} className="gpa">{line}</p>
-        ))}
-      </div>
+        <p className="entry-sub">{qualification}</p>
+        {details.length > 0 && (
+          <ul className="details">
+            {details.map((line, idx) => (
+              <li key={idx}>{line}</li>
+            ))}
+          </ul>
+        )}
+      </article>
     ))}
-
-    {certifications.length > 0 && (
-      <div className="certifications">
-        <h4 className="cert-heading">Certifications</h4>
-        {certifications.map(({ name, issuer, date }, idx) => (
-          <div key={idx} className="cert-item">
-            <span className="cert-name">{name}</span>
-            <span className="cert-meta">{issuer} · {date}</span>
-          </div>
-        ))}
-      </div>
-    )}
   </>
 )
 

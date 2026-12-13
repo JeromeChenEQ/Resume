@@ -1,6 +1,6 @@
 const Footer = () => (
   <footer className="resume-footer">
-    <p>Last updated: May 2026</p>
+    <p>Last updated: December 2026</p>
   </footer>
 )
 

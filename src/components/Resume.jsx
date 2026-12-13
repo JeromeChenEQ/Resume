@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback } from 'react'
+import { useState } from 'react'
 import './Resume.css'
 import Header from './Header'
 import Footer from './Footer'
@@ -18,23 +18,20 @@ const Resume = () => {
         theatre: true,
         skills: true,
     })
-    const [headerCollapsed, setHeaderCollapsed] = useState(false)
-    const containerRef = useRef(null)
 
     const toggleSection = (section) => {
         setExpandedSections(prev => ({ ...prev, [section]: !prev[section] }))
     }
 
-    const handleScroll = useCallback(() => {
-        setHeaderCollapsed((containerRef.current?.scrollTop ?? 0) > 40)
-    }, [])
-
     return (
-        <div className="resume-container" ref={containerRef} onScroll={handleScroll}>
-            <Header collapsed={headerCollapsed} />
+        <div className="resume">
+            <Header />
             <main className="resume-content">
                 <IntroColumn />
-                <div className="resume-column">
+                <div className="resume-sections">
+                    <SectionWrapper title="Experience" sectionKey="experience" expanded={expandedSections.experience} onToggle={toggleSection}>
+                        <ExperienceSection />
+                    </SectionWrapper>
                     <SectionWrapper title="Projects" sectionKey="projects" expanded={expandedSections.projects} onToggle={toggleSection}>
                         <ProjectsSection />
                     </SectionWrapper>
@@ -43,9 +40,6 @@ const Resume = () => {
                     </SectionWrapper>
                     <SectionWrapper title="Theatre & Production" sectionKey="theatre" expanded={expandedSections.theatre} onToggle={toggleSection}>
                         <TheatreSection />
-                    </SectionWrapper>
-                    <SectionWrapper title="Experience" sectionKey="experience" expanded={expandedSections.experience} onToggle={toggleSection}>
-                        <ExperienceSection />
                     </SectionWrapper>
                     <SectionWrapper title="Skills & Interests" sectionKey="skills" expanded={expandedSections.skills} onToggle={toggleSection}>
                         <SkillsSection />
