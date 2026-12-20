@@ -5,7 +5,7 @@ const education = [
     qualification: 'Bachelor of Science (Information Systems)',
     date: 'Aug 2024 – May 2028 (expected)',
     details: [
-      'GPA: 3.64 / 4.0',
+      'GPA: 3.71 / 4.0',
       "Dean's List: AY2025-26",
       'Major: Product Development · Second Major: Cybersecurity',
     ],
